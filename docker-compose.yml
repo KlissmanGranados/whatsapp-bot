@@ -1,0 +1,12 @@
+services:
+  whatsapp-bot:
+    build: .
+    container_name: whatsapp-bot
+    user: "1000:1000"
+    restart: unless-stopped
+    # tty keeps the QR code readable in `docker compose logs -f` / `attach`.
+    tty: true
+    env_file: .env
+    volumes:
+      # WhatsApp session. Anyone with this directory can act as your linked device.
+      - ./store:/app/store
